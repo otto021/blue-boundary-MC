@@ -1,0 +1,18 @@
+{
+  "item.boundary_marker.pencil": "Lápiz delimitador",
+  "itemGroup.boundary_marker": "Boundary Marker",
+  "message.boundary_marker.punto": "Punto marcado",
+  "message.boundary_marker.linea": "Línea creada",
+  "message.boundary_marker.borrado": "Punto eliminado",
+  "message.boundary_marker.cara": "Necesita una cara superior completa y espacio libre encima",
+  "message.boundary_marker.linea_borrada": "Línea eliminada",
+  "item.boundary_marker.pencil.tooltip1": "Clic derecho en la cara superior de un bloque para poner un punto.",
+  "item.boundary_marker.pencil.tooltip2": "Clic derecho sobre un punto o línea para borrarlo.",
+  "item.boundary_marker.pencil.tooltip3": "Sostenlo en cualquier mano para ver las líneas.",
+  "message.boundary_marker.no_permission": "No tienes permiso para usar el lápiz",
+  "message.boundary_marker.gave_pen": "Se te dio un Lápiz delimitador",
+  "message.boundary_marker.info": "%s puntos y %s líneas en esta dimensión",
+  "message.boundary_marker.erased": "Se eliminaron %s puntos",
+  "message.boundary_marker.nothing": "No había nada que borrar",
+  "item.boundary_marker.pencil.tooltip4": "Los puntos se unen a sus vecinos, como el polvo de redstone."
+}

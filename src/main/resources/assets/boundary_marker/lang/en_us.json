@@ -1,0 +1,18 @@
+{
+  "item.boundary_marker.pencil": "Boundary Pencil",
+  "itemGroup.boundary_marker": "Boundary Marker",
+  "message.boundary_marker.punto": "Point set",
+  "message.boundary_marker.linea": "Line created",
+  "message.boundary_marker.borrado": "Point removed",
+  "message.boundary_marker.cara": "Needs a full top face with free space above",
+  "message.boundary_marker.linea_borrada": "Line removed",
+  "item.boundary_marker.pencil.tooltip1": "Right-click a block's top face to place a point.",
+  "item.boundary_marker.pencil.tooltip2": "Right-click a point or line to erase it.",
+  "item.boundary_marker.pencil.tooltip3": "Hold it in either hand to see the lines.",
+  "message.boundary_marker.no_permission": "You are not allowed to use the pencil",
+  "message.boundary_marker.gave_pen": "Gave a Boundary Pencil",
+  "message.boundary_marker.info": "%s points and %s lines in this dimension",
+  "message.boundary_marker.erased": "Removed %s points",
+  "message.boundary_marker.nothing": "Nothing to remove there",
+  "item.boundary_marker.pencil.tooltip4": "Points join their neighbours, like redstone dust."
+}
