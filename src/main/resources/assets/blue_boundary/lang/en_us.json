@@ -1,6 +1,5 @@
 {
   "item.blue_boundary.pencil": "Boundary Pencil",
-  "itemGroup.blue_boundary": "Blue Boundary",
   "message.blue_boundary.punto": "Point set",
   "message.blue_boundary.linea": "Line created",
   "message.blue_boundary.borrado": "Point removed",

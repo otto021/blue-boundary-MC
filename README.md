@@ -20,7 +20,7 @@ Lines only reach so far vertically (by default 2.5 blocks above and 1.5 below th
 
 ## Getting the pencil
 
-The pencil has no crafting recipe on purpose. Get it from the **Blue Boundary** creative tab, or run:
+The pencil has no crafting recipe on purpose. Find it at the end of the vanilla **Tools & Utilities** creative tab, or run:
 
 ```
 /bb pen
