@@ -1,13 +1,13 @@
-package com.otacon21.boundarymarker.mixin;
+package com.otacon21.blueboundary.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.otacon21.boundarymarker.Config;
-import com.otacon21.boundarymarker.LineData;
-import com.otacon21.boundarymarker.LineMath;
+import com.otacon21.blueboundary.Config;
+import com.otacon21.blueboundary.LineData;
+import com.otacon21.blueboundary.LineMath;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.pathfinder.Node;
@@ -18,7 +18,7 @@ import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 @Mixin(WalkNodeEvaluator.class)
 public abstract class WalkNodeEvaluatorMixin extends NodeEvaluator {
     @Inject(method = "getNeighbors", at = @At("RETURN"), cancellable = true)
-    private void boundaryMarker$avoidLines(Node[] out, Node node, CallbackInfoReturnable<Integer> cir) {
+    private void blueBoundary$avoidLines(Node[] out, Node node, CallbackInfoReturnable<Integer> cir) {
         if (this.mob == null || !Config.affects(this.mob) || !(this.mob.level() instanceof ServerLevel level)) return;
         LineData data = LineData.get(level);
         if (data.isEmpty()) return;

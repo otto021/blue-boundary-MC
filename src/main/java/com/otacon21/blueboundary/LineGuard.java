@@ -1,4 +1,4 @@
-package com.otacon21.boundarymarker;
+package com.otacon21.blueboundary;
 
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -11,7 +11,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 /** Impide que las entidades afectadas (por defecto aldeanos y mercaderes) crucen las líneas. */
-@EventBusSubscriber(modid = BoundaryMarker.MODID)
+@EventBusSubscriber(modid = BlueBoundary.MODID)
 public class LineGuard {
     private static final Map<Mob, Vec3> OLD = new WeakHashMap<>();
 

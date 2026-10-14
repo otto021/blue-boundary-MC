@@ -1,4 +1,6 @@
-# Boundary Marker
+<p align="center"><img src="src/main/resources/logo.png" width="160" alt="Blue Boundary logo"></p>
+
+# Blue Boundary
 
 A NeoForge mod for Minecraft **1.21.1** that lets you draw invisible-to-the-world, blue "redstone-style" lines and points on the ground that **villagers cannot cross**. Villagers path around the lines when they can, and simply stop when there is no way around.
 
@@ -18,26 +20,26 @@ Lines only reach so far vertically (by default 2.5 blocks above and 1.5 below th
 
 ## Getting the pencil
 
-The pencil has no crafting recipe on purpose. Get it from the **Boundary Marker** creative tab, or run:
+The pencil has no crafting recipe on purpose. Get it from the **Blue Boundary** creative tab, or run:
 
 ```
-/bm pen
+/bb pen
 ```
 
 ## Commands
 
-All commands need operator level 2. `/boundarymarker` works as an alias of `/bm`.
+All commands need operator level 2. `/blueboundary` works as an alias of `/bb`.
 
 | Command | What it does |
 |---|---|
-| `/bm pen` | Gives you a Boundary Pencil |
-| `/bm info` | Shows how many points and lines exist in the current dimension |
-| `/bm erase <radius>` | Erases every point (and its lines) within the radius around you |
-| `/bm erase all` | Erases everything in the current dimension |
+| `/bb pen` | Gives you a Boundary Pencil |
+| `/bb info` | Shows how many points and lines exist in the current dimension |
+| `/bb erase <radius>` | Erases every point (and its lines) within the radius around you |
+| `/bb erase all` | Erases everything in the current dimension |
 
 ## Configuration
 
-The file is `config/boundary_marker-common.toml`.
+The file is `config/blue_boundary-common.toml`.
 
 | Option | Default | Description |
 |---|---|---|

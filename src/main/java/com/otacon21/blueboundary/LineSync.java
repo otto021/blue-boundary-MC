@@ -1,4 +1,4 @@
-package com.otacon21.boundarymarker;
+package com.otacon21.blueboundary;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +13,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Mantiene a los clientes al día: solo los cambios en cada edición, y todo (en paquetes pequeños) al entrar o cambiar de dimensión. */
-@EventBusSubscriber(modid = BoundaryMarker.MODID)
+@EventBusSubscriber(modid = BlueBoundary.MODID)
 public class LineSync {
     private static final int POINTS_PER_PACKET = 2000;
     private static final int SEGS_PER_PACKET = 4000;

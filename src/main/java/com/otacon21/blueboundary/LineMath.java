@@ -1,4 +1,4 @@
-package com.otacon21.boundarymarker;
+package com.otacon21.blueboundary;
 
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;

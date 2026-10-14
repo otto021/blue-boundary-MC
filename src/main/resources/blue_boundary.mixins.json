@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "com.otacon21.boundarymarker.mixin",
+  "package": "com.otacon21.blueboundary.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["WalkNodeEvaluatorMixin"],
   "injectors": { "defaultRequire": 1 }

@@ -1,4 +1,4 @@
-package com.otacon21.boundarymarker;
+package com.otacon21.blueboundary;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,4 @@
-package com.otacon21.boundarymarker;
+package com.otacon21.blueboundary;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -15,9 +15,9 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-@Mod(BoundaryMarker.MODID)
-public class BoundaryMarker {
-    public static final String MODID = "boundary_marker";
+@Mod(BlueBoundary.MODID)
+public class BlueBoundary {
+    public static final String MODID = "blue_boundary";
 
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
@@ -27,18 +27,18 @@ public class BoundaryMarker {
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("principal",
             () -> CreativeModeTab.builder()
-                    .title(Component.translatable("itemGroup.boundary_marker"))
+                    .title(Component.translatable("itemGroup.blue_boundary"))
                     .icon(() -> new ItemStack(PENCIL.get()))
                     .displayItems((params, out) -> {
                         out.accept(PENCIL.get());
                     })
                     .build());
 
-    public BoundaryMarker(IEventBus modBus, ModContainer container) {
+    public BlueBoundary(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         ITEMS.register(modBus);
         TABS.register(modBus);
-        modBus.addListener(BoundaryMarker::registerPayloads);
+        modBus.addListener(BlueBoundary::registerPayloads);
         modBus.addListener(ModConfigEvent.Loading.class, Config::onConfigChanged);
         modBus.addListener(ModConfigEvent.Reloading.class, Config::onConfigChanged);
     }

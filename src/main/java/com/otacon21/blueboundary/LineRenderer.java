@@ -1,4 +1,4 @@
-package com.otacon21.boundarymarker;
+package com.otacon21.blueboundary;
 
 import org.joml.Matrix4f;
 
@@ -21,10 +21,10 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
 /** Dibuja las líneas azules sobre el suelo mientras el jugador lleva el lápiz en alguna mano. */
-@EventBusSubscriber(modid = BoundaryMarker.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = BlueBoundary.MODID, value = Dist.CLIENT)
 public class LineRenderer {
-    private static final ResourceLocation LINE = ResourceLocation.fromNamespaceAndPath(BoundaryMarker.MODID, "textures/entity/line.png");
-    private static final ResourceLocation DOT = ResourceLocation.fromNamespaceAndPath(BoundaryMarker.MODID, "textures/entity/dot.png");
+    private static final ResourceLocation LINE = ResourceLocation.fromNamespaceAndPath(BlueBoundary.MODID, "textures/entity/line.png");
+    private static final ResourceLocation DOT = ResourceLocation.fromNamespaceAndPath(BlueBoundary.MODID, "textures/entity/dot.png");
     private static final float LIFT = 0.02f;
 
     @SubscribeEvent
@@ -33,7 +33,7 @@ public class LineRenderer {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
         if (p == null || ClientLines.points.isEmpty()) return;
-        if (!p.getMainHandItem().is(BoundaryMarker.PENCIL.get()) && !p.getOffhandItem().is(BoundaryMarker.PENCIL.get())) return;
+        if (!p.getMainHandItem().is(BlueBoundary.PENCIL.get()) && !p.getOffhandItem().is(BlueBoundary.PENCIL.get())) return;
 
         PoseStack ps = e.getPoseStack();
         Vec3 cam = e.getCamera().getPosition();

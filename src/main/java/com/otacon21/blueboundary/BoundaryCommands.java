@@ -1,4 +1,4 @@
-package com.otacon21.boundarymarker;
+package com.otacon21.blueboundary;
 
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -14,22 +14,22 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-/** /bm pen | erase <radius|all> | info   (alias: /boundarymarker) */
-@EventBusSubscriber(modid = BoundaryMarker.MODID)
+/** /bb pen | erase <radius|all> | info   (aliases: /BB, /blueboundary) */
+@EventBusSubscriber(modid = BlueBoundary.MODID)
 public class BoundaryCommands {
     @SubscribeEvent
     public static void register(RegisterCommandsEvent e) {
-        LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("bm")
+        LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("bb")
                 .requires(s -> s.hasPermission(2))
                 .then(Commands.literal("pen").executes(c -> {
                     ServerPlayer player = c.getSource().getPlayerOrException();
-                    player.getInventory().add(new ItemStack(BoundaryMarker.PENCIL.get()));
-                    c.getSource().sendSuccess(() -> Component.translatable("message.boundary_marker.gave_pen"), false);
+                    player.getInventory().add(new ItemStack(BlueBoundary.PENCIL.get()));
+                    c.getSource().sendSuccess(() -> Component.translatable("message.blue_boundary.gave_pen"), false);
                     return 1;
                 }))
                 .then(Commands.literal("info").executes(c -> {
                     LineData d = LineData.get(c.getSource().getLevel());
-                    c.getSource().sendSuccess(() -> Component.translatable("message.boundary_marker.info", d.points.size(), d.segs.size()), false);
+                    c.getSource().sendSuccess(() -> Component.translatable("message.blue_boundary.info", d.points.size(), d.segs.size()), false);
                     return d.points.size();
                 }))
                 .then(Commands.literal("erase")
@@ -43,12 +43,14 @@ public class BoundaryCommands {
                             return done(c.getSource(), level, LineData.get(level).removeWithin(c.getSource().getPosition(), r));
                         })));
         LiteralCommandNode<CommandSourceStack> node = e.getDispatcher().register(root);
-        e.getDispatcher().register(Commands.literal("boundarymarker").requires(s -> s.hasPermission(2)).redirect(node));
+        for (String alias : new String[] {"BB", "blueboundary"}) {
+            e.getDispatcher().register(Commands.literal(alias).requires(s -> s.hasPermission(2)).redirect(node));
+        }
     }
 
     private static int done(CommandSourceStack src, ServerLevel level, int n) {
         LineSync.flush(level);
-        src.sendSuccess(() -> Component.translatable(n > 0 ? "message.boundary_marker.erased" : "message.boundary_marker.nothing", n), true);
+        src.sendSuccess(() -> Component.translatable(n > 0 ? "message.blue_boundary.erased" : "message.blue_boundary.nothing", n), true);
         return n;
     }
 }

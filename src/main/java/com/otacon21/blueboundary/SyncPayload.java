@@ -1,4 +1,4 @@
-package com.otacon21.boundarymarker;
+package com.otacon21.blueboundary;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -17,7 +17,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public record SyncPayload(boolean clear, List<Long> removedPoints, List<LineData.Seg> removedSegs,
         Map<Long, Vec3> points, List<LineData.Seg> segs) implements CustomPacketPayload {
-    public static final Type<SyncPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(BoundaryMarker.MODID, "sync"));
+    public static final Type<SyncPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(BlueBoundary.MODID, "sync"));
 
     public static final StreamCodec<FriendlyByteBuf, SyncPayload> CODEC = StreamCodec.of(SyncPayload::write, SyncPayload::read);
 

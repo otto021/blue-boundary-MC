@@ -1,4 +1,4 @@
-package com.otacon21.boundarymarker;
+package com.otacon21.blueboundary;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -49,7 +49,7 @@ public class LineData extends SavedData {
     /** Tamaño de las cubetas del índice espacial: 2^2 = 4 bloques de lado. */
     private static final int BUCKET_SHIFT = 2;
 
-    private static final String NAME = "boundary_marker_lines";
+    private static final String NAME = "blue_boundary_lines";
     private static final SavedData.Factory<LineData> FACTORY = new SavedData.Factory<>(LineData::new, LineData::load, null);
 
     public final Map<Long, Vec3> points = new HashMap<>();

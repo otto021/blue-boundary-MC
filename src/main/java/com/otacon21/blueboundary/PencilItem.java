@@ -1,4 +1,4 @@
-package com.otacon21.boundarymarker;
+package com.otacon21.blueboundary;
 
 import java.util.List;
 
@@ -128,13 +128,13 @@ public class PencilItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable("item.boundary_marker.pencil.tooltip1").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable("item.boundary_marker.pencil.tooltip2").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable("item.boundary_marker.pencil.tooltip3").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable("item.boundary_marker.pencil.tooltip4").withStyle(ChatFormatting.DARK_GRAY));
+        lines.add(Component.translatable("item.blue_boundary.pencil.tooltip1").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("item.blue_boundary.pencil.tooltip2").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("item.blue_boundary.pencil.tooltip3").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("item.blue_boundary.pencil.tooltip4").withStyle(ChatFormatting.DARK_GRAY));
     }
 
     private static void msg(Player p, String key) {
-        p.displayClientMessage(Component.translatable("message.boundary_marker." + key), true);
+        p.displayClientMessage(Component.translatable("message.blue_boundary." + key), true);
     }
 }
