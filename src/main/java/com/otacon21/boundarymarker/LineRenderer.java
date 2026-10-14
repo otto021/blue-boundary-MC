@@ -75,7 +75,9 @@ public class LineRenderer {
 
         RenderType dotType = RenderType.entityCutoutNoCull(DOT);
         VertexConsumer dc = buf.getBuffer(dotType);
-        for (Vec3 pt : ClientLines.points.values()) {
+        for (Long dotKey : ClientLines.dotPoints()) {
+            Vec3 pt = ClientLines.points.get(dotKey);
+            if (pt == null) continue;
             float y = (float) pt.y + LIFT * 1.5f;
             float x = (float) pt.x, z = (float) pt.z;
             vertex(dc, m, x - 0.5f, y, z - 0.5f, 0, 0);
