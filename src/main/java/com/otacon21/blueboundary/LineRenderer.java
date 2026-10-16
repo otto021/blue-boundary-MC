@@ -1,7 +1,5 @@
 package com.otacon21.blueboundary;
 
-import java.util.Set;
-
 import org.joml.Matrix4f;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -36,12 +34,10 @@ public class LineRenderer {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
         if (p == null || ClientLines.points.isEmpty()) return;
-        // Con el lápiz en cualquier mano (o con /bb view) se ve todo; sin él, solo lo que alcanza alguna lámpara de límites.
-        boolean all = ClientLines.viewAll || p.getMainHandItem().is(BlueBoundary.PENCIL.get()) || p.getOffhandItem().is(BlueBoundary.PENCIL.get());
-        if (!all && ClientLines.lamps.isEmpty()) return;
-        Iterable<LineData.Seg> segsToDraw = all ? ClientLines.segs : ClientLines.revealedSegments();
-        Set<Long> dotsToDraw = ClientLines.dotPoints();
-        Set<Long> revealed = all ? null : ClientLines.revealedPoints();
+        // Se ven con el lápiz en cualquier mano o con /bb view.
+        boolean show = ClientLines.viewAll || p.getMainHandItem().is(BlueBoundary.PENCIL.get())
+                || p.getOffhandItem().is(BlueBoundary.PENCIL.get());
+        if (!show) return;
 
         PoseStack ps = e.getPoseStack();
         Vec3 cam = e.getCamera().getPosition();
@@ -52,7 +48,7 @@ public class LineRenderer {
 
         RenderType lineType = RenderType.entityCutoutNoCull(LINE);
         VertexConsumer lc = buf.getBuffer(lineType);
-        for (LineData.Seg s : segsToDraw) {
+        for (LineData.Seg s : ClientLines.segs) {
             Vec3 a = ClientLines.points.get(s.a());
             Vec3 b = ClientLines.points.get(s.b());
             if (a == null || b == null) continue;
@@ -83,8 +79,7 @@ public class LineRenderer {
 
         RenderType dotType = RenderType.entityCutoutNoCull(DOT);
         VertexConsumer dc = buf.getBuffer(dotType);
-        for (Long dotKey : dotsToDraw) {
-            if (revealed != null && !revealed.contains(dotKey)) continue;
+        for (Long dotKey : ClientLines.dotPoints()) {
             Vec3 pt = ClientLines.points.get(dotKey);
             if (pt == null) continue;
             float y = (float) pt.y + LIFT * 1.5f;

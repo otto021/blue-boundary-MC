@@ -18,8 +18,7 @@ class PayloadTest {
     @Test
     void syncPayloadSurvivesTheWire() {
         SyncPayload sent = new SyncPayload(true, List.of(7L, 8L), List.of(LineData.Seg.of(1, 2)),
-                Map.of(5L, new Vec3(1.5, 64, 2.5)), List.of(LineData.Seg.of(3, 4), LineData.Seg.of(5, 6)),
-                Map.of(100L, 16, 200L, 32), List.of(300L));
+                Map.of(5L, new Vec3(1.5, 64, 2.5)), List.of(LineData.Seg.of(3, 4), LineData.Seg.of(5, 6)));
         FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
         SyncPayload.CODEC.encode(buf, sent);
         SyncPayload got = SyncPayload.CODEC.decode(buf);
@@ -30,7 +29,7 @@ class PayloadTest {
     @Test
     void emptyAndViewPayloads() {
         FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
-        SyncPayload empty = new SyncPayload(false, List.of(), List.of(), Map.of(), List.of(), Map.of(), List.of());
+        SyncPayload empty = new SyncPayload(false, List.of(), List.of(), Map.of(), List.of());
         SyncPayload.CODEC.encode(buf, empty);
         assertEquals(empty, SyncPayload.CODEC.decode(buf));
         ViewPayload.CODEC.encode(buf, new ViewPayload(true));

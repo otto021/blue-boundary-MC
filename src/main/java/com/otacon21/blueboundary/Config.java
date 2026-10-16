@@ -71,35 +71,6 @@ public class Config {
             .comment("Blacklist: entities (ids or #tags) that ignore the lines, even villagers. Example: \"minecraft:wandering_trader\".")
             .defineListAllowEmpty("unaffectedEntities", List.of(), () -> "minecraft:wandering_trader", Config::validId);
 
-    public static final ModConfigSpec.IntValue LAMP_RADIUS_SMALL = BUILDER
-            .comment("Boundary Lamp: radius (in blocks) of the SMALL setting.")
-            .defineInRange("lampRadiusSmall", 8, 1, 128);
-
-    public static final ModConfigSpec.IntValue LAMP_RADIUS_MEDIUM = BUILDER
-            .comment("Boundary Lamp: radius (in blocks) of the MEDIUM setting.")
-            .defineInRange("lampRadiusMedium", 16, 1, 128);
-
-    public static final ModConfigSpec.IntValue LAMP_RADIUS_LARGE = BUILDER
-            .comment("Boundary Lamp: radius (in blocks) of the LARGE setting.")
-            .defineInRange("lampRadiusLarge", 32, 1, 128);
-
-    public static final ModConfigSpec.EnumValue<LampSize> LAMP_DEFAULT_SIZE = BUILDER
-            .comment("Boundary Lamp: setting a newly placed lamp starts with. Right-clicking a placed lamp cycles SMALL, MEDIUM and LARGE.")
-            .defineEnum("lampDefaultSize", LampSize.MEDIUM);
-
-    public enum LampSize {
-        SMALL, MEDIUM, LARGE
-    }
-
-    /** Radio en bloques de un nivel de lámpara (0 = pequeño, 1 = mediano, 2 = grande). */
-    public static int lampRadius(int level) {
-        return switch (level) {
-            case 0 -> LAMP_RADIUS_SMALL.get();
-            case 2 -> LAMP_RADIUS_LARGE.get();
-            default -> LAMP_RADIUS_MEDIUM.get();
-        };
-    }
-
     public enum UsePermission {
         EVERYONE, CREATIVE_OR_OP, OP;
 

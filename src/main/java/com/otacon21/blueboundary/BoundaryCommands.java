@@ -14,7 +14,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-/** /bb pen | erase <radius|all> | info | view [on|off] | locate [list]   (aliases: /BB, /blueboundary) */
+/** /bb pen | erase <radius|all> | info | view [on|off]   (aliases: /BB, /blueboundary) */
 @EventBusSubscriber(modid = BlueBoundary.MODID)
 public class BoundaryCommands {
     @SubscribeEvent
@@ -30,13 +30,10 @@ public class BoundaryCommands {
                 .then(Commands.literal("info").executes(c -> {
                     LineData d = LineData.get(c.getSource().getLevel());
                     c.getSource().sendSuccess(() -> Component.translatable("message.blue_boundary.info",
-                            d.points.size(), d.segs.size(), d.lamps.size()), false);
+                            d.points.size(), d.segs.size()), false);
                     return d.points.size();
                 }))
                 .then(view())
-                .then(Commands.literal("locate")
-                        .executes(c -> locate(c.getSource(), 1))
-                        .then(Commands.literal("list").executes(c -> locate(c.getSource(), 10))))
                 .then(Commands.literal("erase")
                         .then(Commands.literal("all").executes(c -> {
                             ServerLevel level = c.getSource().getLevel();
@@ -56,11 +53,11 @@ public class BoundaryCommands {
     /** Jugadores con la vista de líneas activada (solo en memoria; el cliente también la apaga al salir). */
     private static final java.util.Set<java.util.UUID> VIEWING = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
-    /** /bb view [on|off|true|false]: sin argumento alterna. */
+    /** /bb view [on|off]: sin argumento alterna. */
     private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> view() {
         var node = Commands.literal("view").executes(c -> setView(c.getSource(), null));
-        for (String on : new String[] {"on", "true"}) node.then(Commands.literal(on).executes(c -> setView(c.getSource(), true)));
-        for (String off : new String[] {"off", "false"}) node.then(Commands.literal(off).executes(c -> setView(c.getSource(), false)));
+        node.then(Commands.literal("on").executes(c -> setView(c.getSource(), true)));
+        node.then(Commands.literal("off").executes(c -> setView(c.getSource(), false)));
         return node;
     }
 
@@ -77,42 +74,6 @@ public class BoundaryCommands {
     @SubscribeEvent
     public static void forget(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) {
         VIEWING.remove(e.getEntity().getUUID());
-    }
-
-    /** Como /locate: la lámpara más cercana con coordenadas clicables; "list" enseña las 10 más cercanas. */
-    private static int locate(CommandSourceStack src, int limit) {
-        LineData d = LineData.get(src.getLevel());
-        java.util.List<LineData.LampInfo> lamps = d.nearestLamps(src.getPosition(), limit);
-        if (lamps.isEmpty()) {
-            src.sendFailure(Component.translatable("message.blue_boundary.no_lamps"));
-            return 0;
-        }
-        if (limit == 1) {
-            LineData.LampInfo l = lamps.get(0);
-            src.sendSuccess(() -> Component.translatable("message.blue_boundary.locate", coords(l.pos()),
-                    Math.round(l.distance()), Config.lampRadius(l.level())), false);
-        } else {
-            src.sendSuccess(() -> Component.translatable("message.blue_boundary.locate_list", lamps.size()), false);
-            for (LineData.LampInfo l : lamps) {
-                src.sendSuccess(() -> Component.translatable("message.blue_boundary.locate_entry", coords(l.pos()),
-                        Math.round(l.distance()), Config.lampRadius(l.level())), false);
-            }
-        }
-        return lamps.size();
-    }
-
-    /** [x, y, z] verde; al hacer clic escribe el /tp en el chat, igual que /locate. */
-    private static Component coords(long pos) {
-        net.minecraft.core.BlockPos p = net.minecraft.core.BlockPos.of(pos);
-        return net.minecraft.network.chat.ComponentUtils.wrapInSquareBrackets(
-                Component.translatable("chat.coordinates", p.getX(), p.getY(), p.getZ())).withStyle(style -> style
-                        .withColor(net.minecraft.ChatFormatting.GREEN)
-                        .withClickEvent(new net.minecraft.network.chat.ClickEvent(
-                                net.minecraft.network.chat.ClickEvent.Action.SUGGEST_COMMAND,
-                                "/tp @s " + p.getX() + " " + p.getY() + " " + p.getZ()))
-                        .withHoverEvent(new net.minecraft.network.chat.HoverEvent(
-                                net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT,
-                                Component.translatable("chat.coordinates.tooltip"))));
     }
 
     private static int done(CommandSourceStack src, ServerLevel level, int n) {

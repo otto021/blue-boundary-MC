@@ -12,12 +12,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Cambio de líneas y lámparas hacia el cliente (el radio de las lámparas va ya en bloques). Se aplica en orden: vaciar (si {@code clear}), borrados y altas.
+ * Cambio de líneas hacia el cliente. Se aplica en orden: vaciar (si {@code clear}), borrados y altas.
  * Una sincronización completa son varios paquetes pequeños: el primero con {@code clear}.
  */
 public record SyncPayload(boolean clear, List<Long> removedPoints, List<LineData.Seg> removedSegs,
-        Map<Long, Vec3> points, List<LineData.Seg> segs,
-        Map<Long, Integer> lamps, List<Long> removedLamps) implements CustomPacketPayload {
+        Map<Long, Vec3> points, List<LineData.Seg> segs) implements CustomPacketPayload {
     public static final Type<SyncPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(BlueBoundary.MODID, "sync"));
 
     public static final StreamCodec<FriendlyByteBuf, SyncPayload> CODEC = StreamCodec.of(SyncPayload::write, SyncPayload::read);
@@ -35,13 +34,6 @@ public record SyncPayload(boolean clear, List<Long> removedPoints, List<LineData
             buf.writeDouble(v.z);
         });
         writeSegs(buf, p.segs);
-        buf.writeVarInt(p.lamps.size());
-        p.lamps.forEach((pos, radius) -> {
-            buf.writeLong(pos);
-            buf.writeVarInt(radius);
-        });
-        buf.writeVarInt(p.removedLamps.size());
-        p.removedLamps.forEach(buf::writeLong);
     }
 
     private static SyncPayload read(FriendlyByteBuf buf) {
@@ -56,14 +48,7 @@ public record SyncPayload(boolean clear, List<Long> removedPoints, List<LineData
             long cell = buf.readLong();
             pts.put(cell, new Vec3(buf.readDouble(), buf.readDouble(), buf.readDouble()));
         }
-        List<LineData.Seg> segs = readSegs(buf);
-        int l = buf.readVarInt();
-        Map<Long, Integer> lamps = new HashMap<>();
-        for (int i = 0; i < l; i++) lamps.put(buf.readLong(), buf.readVarInt());
-        int r = buf.readVarInt();
-        List<Long> removedLamps = new ArrayList<>(r);
-        for (int i = 0; i < r; i++) removedLamps.add(buf.readLong());
-        return new SyncPayload(clear, removedPoints, removedSegs, pts, segs, lamps, removedLamps);
+        return new SyncPayload(clear, removedPoints, removedSegs, pts, readSegs(buf));
     }
 
     private static void writeSegs(FriendlyByteBuf buf, List<LineData.Seg> segs) {

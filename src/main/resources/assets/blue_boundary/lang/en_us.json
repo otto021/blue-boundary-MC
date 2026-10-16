@@ -10,16 +10,10 @@
   "item.blue_boundary.pencil.tooltip3": "Hold it in either hand to see the lines.",
   "message.blue_boundary.no_permission": "You are not allowed to use the pencil",
   "message.blue_boundary.gave_pen": "Gave a Boundary Pencil",
-  "message.blue_boundary.info": "%s points, %s lines and %s lamps in this dimension",
+  "message.blue_boundary.info": "%s points and %s lines in this dimension",
   "message.blue_boundary.erased": "Removed %s points",
   "message.blue_boundary.nothing": "Nothing to remove there",
   "item.blue_boundary.pencil.tooltip4": "Points join their neighbours, like redstone dust.",
-  "block.blue_boundary.lamp": "Boundary Lamp",
-  "message.blue_boundary.lamp_radius": "Boundary Lamp radius: %s blocks",
-  "message.blue_boundary.no_lamps": "There are no Boundary Lamps in this dimension",
-  "message.blue_boundary.locate": "The nearest Boundary Lamp is at %s (%s blocks away, radius %s)",
-  "message.blue_boundary.locate_list": "Nearest Boundary Lamps (%s):",
-  "message.blue_boundary.locate_entry": "- %s (%s blocks away, radius %s)",
   "message.blue_boundary.view_on": "Line view ON: all lines are visible without the pencil",
   "message.blue_boundary.view_off": "Line view OFF"
 }
