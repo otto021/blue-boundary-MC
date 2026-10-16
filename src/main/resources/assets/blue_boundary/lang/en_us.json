@@ -19,5 +19,7 @@
   "message.blue_boundary.no_lamps": "There are no Boundary Lamps in this dimension",
   "message.blue_boundary.locate": "The nearest Boundary Lamp is at %s (%s blocks away, radius %s)",
   "message.blue_boundary.locate_list": "Nearest Boundary Lamps (%s):",
-  "message.blue_boundary.locate_entry": "- %s (%s blocks away, radius %s)"
+  "message.blue_boundary.locate_entry": "- %s (%s blocks away, radius %s)",
+  "message.blue_boundary.view_on": "Line view ON: all lines are visible without the pencil",
+  "message.blue_boundary.view_off": "Line view OFF"
 }

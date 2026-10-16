@@ -14,6 +14,8 @@ public final class ClientLines {
 
     /** Lámparas: posición del bloque -> radio en bloques. */
     public static final Map<Long, Integer> lamps = new HashMap<>();
+    /** /bb view: ver todas las líneas sin llevar el lápiz. Es por sesión: se apaga al salir del mundo. */
+    public static volatile boolean viewAll;
     private static Set<Long> dots;
     private static Set<Long> revealed;
     private static java.util.List<LineData.Seg> revealedSegs;

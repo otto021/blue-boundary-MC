@@ -14,7 +14,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-/** /bb pen | erase <radius|all> | info | locate [list]   (aliases: /BB, /blueboundary) */
+/** /bb pen | erase <radius|all> | info | view [on|off] | locate [list]   (aliases: /BB, /blueboundary) */
 @EventBusSubscriber(modid = BlueBoundary.MODID)
 public class BoundaryCommands {
     @SubscribeEvent
@@ -33,6 +33,7 @@ public class BoundaryCommands {
                             d.points.size(), d.segs.size(), d.lamps.size()), false);
                     return d.points.size();
                 }))
+                .then(view())
                 .then(Commands.literal("locate")
                         .executes(c -> locate(c.getSource(), 1))
                         .then(Commands.literal("list").executes(c -> locate(c.getSource(), 10))))
@@ -50,6 +51,32 @@ public class BoundaryCommands {
         for (String alias : new String[] {"BB", "blueboundary"}) {
             e.getDispatcher().register(Commands.literal(alias).requires(s -> s.hasPermission(2)).redirect(node));
         }
+    }
+
+    /** Jugadores con la vista de líneas activada (solo en memoria; el cliente también la apaga al salir). */
+    private static final java.util.Set<java.util.UUID> VIEWING = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** /bb view [on|off|true|false]: sin argumento alterna. */
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> view() {
+        var node = Commands.literal("view").executes(c -> setView(c.getSource(), null));
+        for (String on : new String[] {"on", "true"}) node.then(Commands.literal(on).executes(c -> setView(c.getSource(), true)));
+        for (String off : new String[] {"off", "false"}) node.then(Commands.literal(off).executes(c -> setView(c.getSource(), false)));
+        return node;
+    }
+
+    private static int setView(CommandSourceStack src, Boolean wanted) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = src.getPlayerOrException();
+        boolean enable = wanted != null ? wanted : !VIEWING.contains(player.getUUID());
+        if (enable) VIEWING.add(player.getUUID());
+        else VIEWING.remove(player.getUUID());
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, new ViewPayload(enable));
+        src.sendSuccess(() -> Component.translatable(enable ? "message.blue_boundary.view_on" : "message.blue_boundary.view_off"), false);
+        return enable ? 1 : 0;
+    }
+
+    @SubscribeEvent
+    public static void forget(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) {
+        VIEWING.remove(e.getEntity().getUUID());
     }
 
     /** Como /locate: la lámpara más cercana con coordenadas clicables; "list" enseña las 10 más cercanas. */

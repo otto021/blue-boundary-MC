@@ -36,8 +36,8 @@ public class LineRenderer {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
         if (p == null || ClientLines.points.isEmpty()) return;
-        // Con el lápiz en cualquier mano se ve todo; sin él, solo lo que alcanza alguna lámpara de límites.
-        boolean all = p.getMainHandItem().is(BlueBoundary.PENCIL.get()) || p.getOffhandItem().is(BlueBoundary.PENCIL.get());
+        // Con el lápiz en cualquier mano (o con /bb view) se ve todo; sin él, solo lo que alcanza alguna lámpara de límites.
+        boolean all = ClientLines.viewAll || p.getMainHandItem().is(BlueBoundary.PENCIL.get()) || p.getOffhandItem().is(BlueBoundary.PENCIL.get());
         if (!all && ClientLines.lamps.isEmpty()) return;
         Iterable<LineData.Seg> segsToDraw = all ? ClientLines.segs : ClientLines.revealedSegments();
         Set<Long> dotsToDraw = ClientLines.dotPoints();
@@ -124,5 +124,6 @@ public class LineRenderer {
     @SubscribeEvent
     public static void logout(ClientPlayerNetworkEvent.LoggingOut e) {
         ClientLines.clear();
+        ClientLines.viewAll = false;
     }
 }

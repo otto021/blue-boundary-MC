@@ -43,6 +43,7 @@ All commands need operator level 2. `/blueboundary` works as an alias of `/bb`.
 |---|---|
 | `/bb pen` | Gives you a Boundary Pencil |
 | `/bb info` | Shows how many points, lines and lamps exist in the current dimension |
+| `/bb view [on\|off]` | Shows every line without holding the pencil (`true` / `false` also work; with no argument it toggles). Only for you, and it switches off when you leave the world |
 | `/bb locate` | Shows the nearest Boundary Lamp, with clickable coordinates |
 | `/bb locate list` | Shows the ten nearest Boundary Lamps |
 | `/bb erase <radius>` | Erases every point (and its lines) within the radius around you |

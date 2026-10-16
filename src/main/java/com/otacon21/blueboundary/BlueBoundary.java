@@ -50,7 +50,8 @@ public class BlueBoundary {
     }
 
     private static void registerPayloads(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToClient(SyncPayload.TYPE, SyncPayload.CODEC,
-                (payload, ctx) -> ClientLines.apply(payload));
+        event.registrar("1")
+                .playToClient(SyncPayload.TYPE, SyncPayload.CODEC, (payload, ctx) -> ClientLines.apply(payload))
+                .playToClient(ViewPayload.TYPE, ViewPayload.CODEC, (payload, ctx) -> ClientLines.viewAll = payload.enabled());
     }
 }

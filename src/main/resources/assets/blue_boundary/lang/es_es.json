@@ -19,5 +19,7 @@
   "message.blue_boundary.no_lamps": "No hay lámparas de límites en esta dimensión",
   "message.blue_boundary.locate": "La lámpara de límites más cercana está en %s (a %s bloques, radio %s)",
   "message.blue_boundary.locate_list": "Lámparas de límites más cercanas (%s):",
-  "message.blue_boundary.locate_entry": "- %s (a %s bloques, radio %s)"
+  "message.blue_boundary.locate_entry": "- %s (a %s bloques, radio %s)",
+  "message.blue_boundary.view_on": "Vista de líneas ACTIVADA: se ven todas sin el lápiz",
+  "message.blue_boundary.view_off": "Vista de líneas DESACTIVADA"
 }
