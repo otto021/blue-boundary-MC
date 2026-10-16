@@ -11,7 +11,12 @@ First public beta, for Minecraft 1.21.1 and NeoForge 21.1+.
 - Villagers and wandering traders cannot cross the lines, and path around them when a way exists.
 - Commands (operator level 2): `/bb pen`, `/bb info`, `/bb erase <radius>` and `/bb erase all` (aliases `/BB`, `/blueboundary`).
 - Configuration: vertical reach of the lines, surface whitelist and blacklist (dirt path and farmland allowed by default), who may use the pencil, and extra or excluded entities.
+- **Boundary Lamp**: a lantern that gives no light and reveals the lines around it. Right-click to cycle between three radii (8, 16 and 32 blocks by default, all configurable). Uses the vanilla lantern model and texture for now.
+- `/bb locate` and `/bb locate list` find the nearest Boundary Lamps, with clickable coordinates.
 - Works in every dimension; data is saved per dimension with the world.
+
+### Fixed
+- Lines and points can now be seen from above the surface of water, not only from below it.
 
 ### Known limitations
 - Avoiding the lines while pathfinding only works for walking mobs; flying or swimming ones are only stopped when they hit a line.

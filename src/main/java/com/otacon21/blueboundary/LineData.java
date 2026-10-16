@@ -36,13 +36,18 @@ public class LineData extends SavedData {
         public final Set<Long> removedPoints = new HashSet<>();
         public final Set<Seg> addedSegs = new HashSet<>();
         public final Set<Seg> removedSegs = new HashSet<>();
+        /** Lámparas añadidas o cambiadas: celda -> nivel de radio (0..2). */
+        public final Map<Long, Integer> addedLamps = new HashMap<>();
+        public final Set<Long> removedLamps = new HashSet<>();
 
         public boolean isEmpty() {
-            return !clear && addedPoints.isEmpty() && removedPoints.isEmpty() && addedSegs.isEmpty() && removedSegs.isEmpty();
+            return !clear && addedPoints.isEmpty() && removedPoints.isEmpty() && addedSegs.isEmpty() && removedSegs.isEmpty()
+                    && addedLamps.isEmpty() && removedLamps.isEmpty();
         }
 
         public int size() {
-            return addedPoints.size() + removedPoints.size() + addedSegs.size() + removedSegs.size();
+            return addedPoints.size() + removedPoints.size() + addedSegs.size() + removedSegs.size()
+                    + addedLamps.size() + removedLamps.size();
         }
     }
 
@@ -54,6 +59,8 @@ public class LineData extends SavedData {
 
     public final Map<Long, Vec3> points = new HashMap<>();
     public final Set<Seg> segs = new HashSet<>();
+    /** Lámparas de límites colocadas en la dimensión: posición del bloque -> nivel de radio (0..2). */
+    public final Map<Long, Integer> lamps = new HashMap<>();
 
     private Delta delta = new Delta();
     private Set<Long> connected;
@@ -129,6 +136,39 @@ public class LineData extends SavedData {
             if (e.getValue().distanceToSqr(center) <= radius * radius) doomed.add(e.getKey());
         }
         return removePoints(doomed);
+    }
+
+    public void setLamp(long pos, int level) {
+        Integer old = lamps.put(pos, level);
+        if (old == null || old != level) {
+            delta.addedLamps.put(pos, level);
+            delta.removedLamps.remove(pos);
+            setDirty();
+        }
+    }
+
+    public void removeLamp(long pos) {
+        if (lamps.remove(pos) != null) {
+            delta.addedLamps.remove(pos);
+            delta.removedLamps.add(pos);
+            setDirty();
+        }
+    }
+
+    public record LampInfo(long pos, int level, double distance) {}
+
+    /** Las {@code limit} lámparas más cercanas a {@code from}, de más cerca a más lejos. */
+    public List<LampInfo> nearestLamps(Vec3 from, int limit) {
+        List<LampInfo> out = new ArrayList<>();
+        for (var e : lamps.entrySet()) {
+            long p = e.getKey();
+            double dx = net.minecraft.core.BlockPos.getX(p) + 0.5 - from.x;
+            double dy = net.minecraft.core.BlockPos.getY(p) + 0.5 - from.y;
+            double dz = net.minecraft.core.BlockPos.getZ(p) + 0.5 - from.z;
+            out.add(new LampInfo(p, e.getValue(), Math.sqrt(dx * dx + dy * dy + dz * dz)));
+        }
+        out.sort(java.util.Comparator.comparingDouble(LampInfo::distance));
+        return out.size() > limit ? new ArrayList<>(out.subList(0, limit)) : out;
     }
 
     public int removeAll() {
@@ -224,6 +264,14 @@ public class LineData extends SavedData {
             sg.add(t);
         }
         tag.put("segments", sg);
+        ListTag lp = new ListTag();
+        lamps.forEach((pos, level) -> {
+            CompoundTag t = new CompoundTag();
+            t.putLong("p", pos);
+            t.putInt("l", level);
+            lp.add(t);
+        });
+        tag.put("lamps", lp);
         return tag;
     }
 
@@ -236,6 +284,10 @@ public class LineData extends SavedData {
         for (Tag raw : tag.getList("segments", Tag.TAG_COMPOUND)) {
             CompoundTag t = (CompoundTag) raw;
             d.segs.add(Seg.of(t.getLong("a"), t.getLong("b")));
+        }
+        for (Tag raw : tag.getList("lamps", Tag.TAG_COMPOUND)) {
+            CompoundTag t = (CompoundTag) raw;
+            d.lamps.put(t.getLong("p"), t.getInt("l"));
         }
         return d;
     }

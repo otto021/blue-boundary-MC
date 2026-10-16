@@ -30,7 +30,15 @@ public class LineSync {
             return;
         }
         PacketDistributor.sendToPlayersInDimension(level, new SyncPayload(false, new ArrayList<>(d.removedPoints),
-                new ArrayList<>(d.removedSegs), d.addedPoints, new ArrayList<>(d.addedSegs)));
+                new ArrayList<>(d.removedSegs), d.addedPoints, new ArrayList<>(d.addedSegs),
+                radii(d.addedLamps), new ArrayList<>(d.removedLamps)));
+    }
+
+    /** Niveles de lámpara -> radio en bloques según la configuración actual del servidor. */
+    private static Map<Long, Integer> radii(Map<Long, Integer> levels) {
+        Map<Long, Integer> out = new java.util.HashMap<>();
+        levels.forEach((pos, level) -> out.put(pos, Config.lampRadius(level)));
+        return out;
     }
 
     public static void fullSync(ServerPlayer player) {
@@ -47,7 +55,8 @@ public class LineSync {
             for (int n = 0; pi < pts.size() && n < POINTS_PER_PACKET; n++, pi++) pBatch.put(pts.get(pi).getKey(), pts.get(pi).getValue());
             List<LineData.Seg> sBatch = new ArrayList<>();
             for (int n = 0; si < segs.size() && n < SEGS_PER_PACKET; n++, si++) sBatch.add(segs.get(si));
-            PacketDistributor.sendToPlayer(player, new SyncPayload(first, List.of(), List.of(), pBatch, sBatch));
+            PacketDistributor.sendToPlayer(player, new SyncPayload(first, List.of(), List.of(), pBatch, sBatch,
+                    first ? radii(data.lamps) : Map.of(), List.of()));
             first = false;
         } while (pi < pts.size() || si < segs.size());
     }

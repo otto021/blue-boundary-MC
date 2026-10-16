@@ -10,8 +10,14 @@
   "item.blue_boundary.pencil.tooltip3": "Sostenlo en cualquier mano para ver las líneas.",
   "message.blue_boundary.no_permission": "No tienes permiso para usar el lápiz",
   "message.blue_boundary.gave_pen": "Se te dio un Lápiz delimitador",
-  "message.blue_boundary.info": "%s puntos y %s líneas en esta dimensión",
+  "message.blue_boundary.info": "%s puntos, %s líneas y %s lámparas en esta dimensión",
   "message.blue_boundary.erased": "Se eliminaron %s puntos",
   "message.blue_boundary.nothing": "No había nada que borrar",
-  "item.blue_boundary.pencil.tooltip4": "Los puntos se unen a sus vecinos, como el polvo de redstone."
+  "item.blue_boundary.pencil.tooltip4": "Los puntos se unen a sus vecinos, como el polvo de redstone.",
+  "block.blue_boundary.lamp": "Lámpara de límites",
+  "message.blue_boundary.lamp_radius": "Radio de la lámpara de límites: %s bloques",
+  "message.blue_boundary.no_lamps": "No hay lámparas de límites en esta dimensión",
+  "message.blue_boundary.locate": "La lámpara de límites más cercana está en %s (a %s bloques, radio %s)",
+  "message.blue_boundary.locate_list": "Lámparas de límites más cercanas (%s):",
+  "message.blue_boundary.locate_entry": "- %s (a %s bloques, radio %s)"
 }
