@@ -60,6 +60,10 @@ By default only villagers and wandering traders are affected. Like redstone dust
 - NeoForge 21.1 or newer
 - Needed on **both** the server and the clients (clients draw the lines).
 
+## Download
+
+The latest build is in [`releases/`](releases/). Copy the jar into your `mods` folder (NeoForge 21.1+ for Minecraft 1.21.1).
+
 ## Building from source
 
 Requires Java 21.
@@ -69,6 +73,10 @@ Requires Java 21.
 ./gradlew test       # unit tests
 ./gradlew runClient  # development client
 ```
+
+## Languages
+
+English, Spanish (`es_es`) and Venezuelan Spanish (`es_ve`).
 
 ## How this mod was made
 

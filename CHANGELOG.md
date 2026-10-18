@@ -12,6 +12,7 @@ First public beta, for Minecraft 1.21.1 and NeoForge 21.1+.
 - Commands (operator level 2): `/bb pen`, `/bb info`, `/bb erase <radius>` and `/bb erase all` (aliases `/BB`, `/blueboundary`).
 - Configuration: vertical reach of the lines, surface whitelist and blacklist (dirt path and farmland allowed by default), who may use the pencil, and extra or excluded entities.
 - `/bb view [on|off]` shows every line without holding the pencil, only for the player who runs it.
+- Translations: English, Spanish and Venezuelan Spanish.
 - Works in every dimension; data is saved per dimension with the world.
 
 ### Fixed
