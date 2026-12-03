@@ -14,7 +14,7 @@ It is meant for admins and builders: villager halls, pens, farms, markets, or an
 - Points automatically join their neighbours, like redstone dust: straight neighbours first, then diagonals, and they follow 1-block height differences up the side of the block.
 - A **lone point** blocks its whole block; **lines** block anything trying to cross them, from either side.
 - **Right-click an existing point or line** to erase it. It works even if the block underneath is gone.
-- The lines are only **visible while you hold the pencil** in either hand.
+- The lines are only **visible while you hold the pencil** in either hand (or after running `/bb view`).
 
 Lines only reach so far vertically (by default 2.5 blocks above and 1.5 below their floor), so a line on one floor does not trap villagers on the floor above or below. This is configurable.
 

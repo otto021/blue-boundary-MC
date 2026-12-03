@@ -2,7 +2,7 @@
   "item.blue_boundary.pencil": "Lápiz delimitador",
   "item.blue_boundary.pencil.tooltip1": "Haz clic derecho en la cara de arriba de un bloque para colocar un punto.",
   "item.blue_boundary.pencil.tooltip2": "Haz clic derecho sobre un punto o una línea para borrarlo.",
-  "item.blue_boundary.pencil.tooltip3": "Ténlo en cualquier mano para ver las líneas.",
+  "item.blue_boundary.pencil.tooltip3": "Tenlo en cualquier mano para ver las líneas.",
   "item.blue_boundary.pencil.tooltip4": "Los puntos se unen con sus vecinos, igual que el polvo de redstone.",
   "message.blue_boundary.punto": "Punto colocado",
   "message.blue_boundary.linea": "Línea trazada",
