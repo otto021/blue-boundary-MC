@@ -2,16 +2,15 @@
 
 Notas para Otacon21 (esto no se copia en la página):
 - Copia en la página solo lo que está entre las dos líneas `=====`.
-- El GIF y las capturas se suben en la galería de cada página. Después se cambia
-  `ENLACE_DEL_GIF` por el enlace que da la página al subir el GIF (el repositorio es
-  privado, así que un enlace de GitHub no se vería).
+- El GIF se muestra desde el repositorio público de GitHub (`media/blue_boundary_demo.gif`).
+  Las capturas se suben aparte, en la galería de cada página.
 - Resumen corto (el campo «summary» de Modrinth y CurseForge):
 
-  Draw blue lines with a pencil that villagers will not cross. Keep them in, keep them out, no fences needed.
+  Draw blue lines with a pencil that villagers will not cross. Keep them in, keep them out, no fences needed, easy to use.
 
 =====
 
-![Blue Boundary: a villager walks around the blue lines](ENLACE_DEL_GIF)
+![Blue Boundary: a villager walks around the blue lines](https://raw.githubusercontent.com/otto021/blue-boundary-MC/main/media/blue_boundary_demo.gif)
 
 # Blue Boundary
 
